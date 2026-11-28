@@ -3026,3 +3026,141 @@ input::placeholder {
     box-shadow: 0 4px 16px rgba(18, 38, 27, 0.1);
   }
 }
+
+/* Final reference corrections: home and My Trips composition */
+@media (max-width: 899px) {
+  .route-stats {
+    display: none !important;
+  }
+
+  .feature-booking {
+    min-height: 100svh !important;
+    padding: 4.6rem 1rem 6rem !important;
+    background: var(--reference-bg) !important;
+  }
+
+  .feature-booking > header {
+    align-items: flex-start;
+    border: 0;
+    padding: 0 0 1rem;
+  }
+
+  .feature-booking > header > button {
+    display: none;
+  }
+
+  .feature-booking > header > div {
+    width: 100%;
+  }
+
+  .feature-booking > header > div > p {
+    display: none;
+  }
+
+  .feature-booking > header h1 {
+    color: var(--reference-ink);
+    font-family: var(--font-sans);
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+  }
+
+  .feature-booking > header h1::after {
+    content: "AM";
+    float: right;
+    display: grid;
+    width: 3.7rem;
+    height: 3.7rem;
+    place-items: center;
+    margin-top: -0.2rem;
+    border-radius: 999px;
+    background: var(--reference-green);
+    color: #fff;
+    font-size: 1.4rem;
+    letter-spacing: 0;
+  }
+
+  .feature-booking > div:nth-of-type(1),
+  .feature-booking > p:first-of-type {
+    display: none !important;
+  }
+
+  .feature-booking > section {
+    margin-top: 0.7rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .feature-booking > section > div:first-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 0;
+    padding: 0.15rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .feature-booking > section > div:first-child button {
+    min-height: 3rem;
+    border-radius: 999px;
+    background: #e7e9e8;
+    color: #85888a;
+    font-size: 0.92rem;
+  }
+
+  .feature-booking > section > div:first-child button.bg-leaf {
+    background: var(--reference-green);
+    color: #fff;
+  }
+
+  .feature-booking > section > div:nth-child(2) {
+    margin-top: 0.75rem;
+  }
+
+  .feature-booking > section > div:nth-child(2) > article {
+    overflow: hidden;
+    padding: 0.7rem;
+    border: 0;
+    border-radius: 1.35rem;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(18, 38, 27, 0.1);
+  }
+
+  .feature-booking > section > div:nth-child(2) > article::before {
+    display: block;
+    height: 8.6rem;
+    margin: -0.7rem -0.7rem 0.75rem;
+    border-radius: 1.15rem 1.15rem 0.8rem 0.8rem;
+    content: "";
+    background: url("/lafortuna-rides-tours/reference-arenal-hero.jpg") center/cover;
+  }
+
+  .feature-booking > section > div:nth-child(2) > article p:first-child {
+    font-size: 1.25rem;
+  }
+
+  .feature-booking > section > div:nth-child(2) > article p:last-child {
+    margin-top: 0.6rem;
+    color: var(--reference-muted);
+  }
+
+  .feature-booking > section > div:nth-child(2) > p {
+    padding: 1rem;
+    border-radius: 1.2rem;
+    background: #fff;
+    color: var(--reference-muted);
+    box-shadow: 0 4px 14px rgba(18, 38, 27, 0.08);
+  }
+
+  .feature-booking > section > button {
+    min-height: 3.2rem;
+    margin-top: 1rem;
+    border-radius: 1rem;
+    background: var(--reference-green) !important;
+    color: #fff;
+    box-shadow: none;
+  }
+}

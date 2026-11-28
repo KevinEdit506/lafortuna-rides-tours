@@ -146,7 +146,7 @@ function getFeatureContent(feature: FeatureKey, language: "es" | "en") {
       action: spanish ? "Consultar disponibilidad" : "Check availability",
     },
     booking: {
-      title: spanish ? "Reservas actuales" : "Current bookings",
+      title: spanish ? "Mis Viajes" : "My Trips",
       eyebrow: spanish ? "Planifica tu viaje" : "Plan your trip",
       description: spanish
         ? "Revisa tus solicitudes de esta sesión y agenda un tour escogiendo primero el tipo de actividad."
@@ -2115,7 +2115,7 @@ function Index() {
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {[
                   {
-                    image: `${import.meta.env.BASE_URL}category-arenal.jpg`,
+                    image: `${import.meta.env.BASE_URL}reference-arenal.jpg`,
                     title: language === "es" ? "Arenal Volcano Tour" : "Arenal Volcano Tour",
                     meta: "12 min",
                     rating: "4.9",
@@ -2130,7 +2130,7 @@ function Index() {
                     priceUsd: 45,
                   },
                   {
-                    image: `${import.meta.env.BASE_URL}category-rios.jpg`,
+                    image: `${import.meta.env.BASE_URL}reference-waterfall.jpg`,
                     title: language === "es" ? "La Fortuna Waterfall" : "La Fortuna Waterfall",
                     meta: "8 min",
                     rating: "4.9",
@@ -3245,7 +3245,9 @@ function Index() {
         <main
           className={`push-screen fixed inset-0 z-[55] overflow-y-auto bg-background px-4 pb-10 pt-4 text-foreground sm:px-8 sm:pt-8 ${featureTransition === "exit" ? "is-exiting" : ""}`}
         >
-          <section className="trips-screen mx-auto min-h-[calc(100vh-2rem)] w-full max-w-2xl rounded-[30px] bg-surface p-5 shadow-xl ring-1 ring-border sm:min-h-[calc(100vh-4rem)] sm:p-8">
+          <section
+            className={`trips-screen ${selectedFeature === "booking" ? "feature-booking" : ""} mx-auto min-h-[calc(100vh-2rem)] w-full max-w-2xl rounded-[30px] bg-surface p-5 shadow-xl ring-1 ring-border sm:min-h-[calc(100vh-4rem)] sm:p-8`}
+          >
             <header className="flex items-center gap-3 border-b border-border pb-5">
               <button
                 type="button"
@@ -3556,7 +3558,7 @@ function Index() {
               icon: RouteIcon,
               action: () => {
                 setActiveNav("routes");
-                openFeatureDetail("ride");
+                openFeatureDetail("booking");
               },
             },
             {
