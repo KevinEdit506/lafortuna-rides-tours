@@ -396,6 +396,7 @@ function Index() {
     title: string;
     price: string;
     method: "cash" | "card";
+    persisted: boolean;
   } | null>(null);
   const [tripsTab, setTripsTab] = useState<"upcoming" | "past" | "favorites">("upcoming");
   const [favoriteTours, setFavoriteTours] = useState<string[]>([]);
@@ -1068,16 +1069,32 @@ function Index() {
     }
     setBookingStatus("saving");
     try {
-      const result = await saveBooking({
-        serviceType: "tour",
-        tourName: tour.title,
-        language,
-        paymentMethod: requestedPaymentMethod,
-        confirmationMethod: requestedPaymentMethod === "card" ? "card" : "whatsapp",
-        ...(user?.uid ? { userId: user.uid } : {}),
-      });
+      const result = await Promise.race([
+        saveBooking({
+          serviceType: "tour",
+          tourName: tour.title,
+          language,
+          paymentMethod: requestedPaymentMethod,
+          confirmationMethod: requestedPaymentMethod === "card" ? "card" : "whatsapp",
+          ...(user?.uid ? { userId: user.uid } : {}),
+        }),
+        new Promise<{ ok: false; reason: "timeout" }>((resolve) =>
+          window.setTimeout(() => resolve({ ok: false, reason: "timeout" }), 1800),
+        ),
+      ]);
       if (!result.ok) {
         setBookingStatus("error");
+        if (requestedPaymentMethod === "cash") {
+          openWhatsApp(tour.title, requestedPaymentMethod);
+          setTourConfirmation({
+            id: `WA-${Date.now()}`,
+            title: tour.title,
+            price: tour.price,
+            method: requestedPaymentMethod,
+            persisted: false,
+          });
+          setSelectedTour(null);
+        }
         return;
       }
       setCurrentReservations((items) => [
@@ -1149,11 +1166,22 @@ function Index() {
         title: tour.title,
         price: tour.price,
         method: requestedPaymentMethod,
+        persisted: true,
       });
       setSelectedTour(null);
     } catch {
       setBookingStatus("error");
-      if (requestedPaymentMethod === "cash") openWhatsApp(tour.title, requestedPaymentMethod);
+      if (requestedPaymentMethod === "cash") {
+        openWhatsApp(tour.title, requestedPaymentMethod);
+        setTourConfirmation({
+          id: `WA-${Date.now()}`,
+          title: tour.title,
+          price: tour.price,
+          method: requestedPaymentMethod,
+          persisted: false,
+        });
+        setSelectedTour(null);
+      }
     }
   };
 
@@ -2804,9 +2832,13 @@ function Index() {
                 {language === "es" ? "¡Reserva lista!" : "Booking ready!"}
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                {language === "es"
-                  ? "Tu solicitud fue guardada y enviada para coordinación."
-                  : "Your request was saved and sent for coordination."}
+                {tourConfirmation.persisted
+                  ? language === "es"
+                    ? "Tu solicitud fue guardada y enviada para coordinación."
+                    : "Your request was saved and sent for coordination."
+                  : language === "es"
+                    ? "La solicitud fue preparada para WhatsApp. La persistencia se confirmará cuando el backend responda."
+                    : "The request was prepared for WhatsApp. Persistence will be confirmed when the backend responds."}
               </p>
             </div>
             <div className="mt-6 rounded-2xl bg-[#E6F4EB] p-4 ring-1 ring-[#b9dfc8]">
@@ -2856,9 +2888,13 @@ function Index() {
               </div>
             </div>
             <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
-              {language === "es"
-                ? "Muestra este código al llegar para el check-in."
-                : "Show this code on arrival for check-in."}
+              {tourConfirmation.persisted
+                ? language === "es"
+                  ? "Muestra este código al llegar para el check-in."
+                  : "Show this code on arrival for check-in."
+                : language === "es"
+                  ? "Código local de referencia para tu solicitud de WhatsApp."
+                  : "Local reference code for your WhatsApp request."}
             </p>
             <div className="mt-6 space-y-2">
               <button

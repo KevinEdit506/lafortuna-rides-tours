@@ -2924,6 +2924,7 @@ input::placeholder {
     z-index: 5;
     inset: auto 0 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
@@ -2935,29 +2936,40 @@ input::placeholder {
   }
 
   #tour-checkout > div,
-  #tour-checkout > button,
   #tour-checkout > p {
     display: none !important;
   }
 
-  #tour-checkout::before {
-    content: \"Total\\A $45\";
-    white-space: pre;
-    color: var(--reference-muted);
-    font-size: 0.78rem;
-    line-height: 1.35;
+  #tour-checkout::before,
+  #tour-checkout::after {
+    display: none;
   }
 
-  #tour-checkout::after {
-    content: \"Pagar con NFC · Acerca tu teléfono\";
-    display: grid;
+  #tour-checkout > button:first-of-type {
+    display: flex !important;
     min-height: 3.25rem;
     flex: 1;
-    place-items: center;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     border-radius: 1rem;
-    background: var(--reference-green);
-    color: #fff;
+    background: var(--reference-green) !important;
+    color: #fff !important;
     font-size: 0.9rem;
+    font-weight: 800;
+  }
+
+  #tour-checkout > button:last-of-type {
+    display: flex !important;
+    min-height: 2.65rem;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--reference-green);
+    border-radius: 0.9rem;
+    background: #fff !important;
+    color: var(--reference-green) !important;
+    font-size: 0.72rem;
     font-weight: 800;
   }
 
