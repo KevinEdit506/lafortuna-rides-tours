@@ -2566,6 +2566,11 @@ input::placeholder {
     box-shadow: none;
   }
 
+  .promo-banner::before,
+  .promo-banner::after {
+    display: none;
+  }
+
   .promo-banner > div:first-child {
     min-width: 0;
     padding-left: 5rem;
