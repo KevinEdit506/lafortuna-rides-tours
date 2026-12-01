@@ -2553,6 +2553,9 @@ input::placeholder {
   }
 
   .promo-banner {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
     min-height: 6.7rem;
     margin-top: 1rem;
     padding: 0.9rem 1rem;
@@ -2564,6 +2567,7 @@ input::placeholder {
   }
 
   .promo-banner > div:first-child {
+    min-width: 0;
     padding-left: 5rem;
   }
 

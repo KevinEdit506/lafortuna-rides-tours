@@ -2153,7 +2153,7 @@ function Index() {
                         ? "Caminata guiada por bosque tropical, vistas del volcán y una experiencia tranquila cerca del Arenal."
                         : "A guided walk through tropical forest, volcano views, and a relaxed experience near Arenal.",
                     distance: "5.2 km",
-                    price: "$45",
+                    price: "₡22.500",
                     priceCrc: 22500,
                     priceUsd: 45,
                   },
@@ -2168,7 +2168,7 @@ function Index() {
                         ? "Descubre la catarata de La Fortuna con traslado cómodo y tiempo para disfrutar el sendero y el agua."
                         : "Discover La Fortuna Waterfall with comfortable transport and time for the trail and fresh water.",
                     distance: "3.8 km",
-                    price: "$45",
+                    price: "₡22.500",
                     priceCrc: 22500,
                     priceUsd: 45,
                   },
