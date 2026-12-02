@@ -3346,3 +3346,17 @@ input::placeholder {
     box-shadow: 0 5px 16px rgba(31, 55, 66, 0.07);
   }
 }
+
+/* Menú inferior con tres destinos: distribución centrada y uniforme. */
+@media (max-width: 899px) {
+  .bottom-nav-shell {
+    justify-content: center;
+    gap: clamp(1.5rem, 10vw, 2.75rem);
+    padding-inline: 1.25rem;
+  }
+
+  .bottom-nav-item {
+    flex: 0 1 4.5rem;
+    min-width: 4.5rem;
+  }
+}
