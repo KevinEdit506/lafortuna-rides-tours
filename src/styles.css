@@ -2826,6 +2826,40 @@ input::placeholder {
 
 /* Detail screen */
 @media (max-width: 899px) {
+  .profile-overlay {
+    overflow-y: auto;
+  }
+
+  .profile-screen {
+    max-height: calc(100svh - 1rem);
+    overflow-y: auto;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  }
+
+  .profile-link-row {
+    display: flex;
+    min-height: 3.35rem;
+    width: 100%;
+    align-items: center;
+    gap: 0.7rem;
+    border-radius: 1rem;
+    padding: 0.8rem 0.9rem;
+    background: var(--reference-bg);
+    color: var(--reference-ink);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(18, 38, 27, 0.06);
+  }
+
+  .profile-link-row svg:first-child {
+    color: var(--reference-green);
+  }
+
+  .tour-fixed-payment {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
   .tour-detail-shell {
     max-width: 430px !important;
     min-height: 100svh !important;
@@ -3232,7 +3266,9 @@ input::placeholder {
     text-shadow: none;
   }
 
-  .top-header > div:first-child > div:last-child { display: none; }
+  .top-header > div:first-child > div:last-child {
+    display: none;
+  }
 
   .top-header > div:last-child {
     padding: 0.15rem;
@@ -3247,7 +3283,10 @@ input::placeholder {
     color: #68747a;
   }
 
-  .top-header > div:last-child button:first-child { background: #16834d; color: #ffffff; }
+  .top-header > div:last-child button:first-child {
+    background: #16834d;
+    color: #ffffff;
+  }
 
   .reference-shortcuts {
     display: flex;
@@ -3256,7 +3295,9 @@ input::placeholder {
     padding: 0;
   }
 
-  .reference-location { display: none; }
+  .reference-location {
+    display: none;
+  }
 
   .reference-search {
     order: 1;
@@ -3287,8 +3328,14 @@ input::placeholder {
     white-space: nowrap;
   }
 
-  .home-category-tab:not(.is-secondary) { background: transparent; color: #263238; }
-  .home-category-tab.is-secondary { background: #16834d; color: #ffffff; }
+  .home-category-tab:not(.is-secondary) {
+    background: transparent;
+    color: #263238;
+  }
+  .home-category-tab.is-secondary {
+    background: #16834d;
+    color: #ffffff;
+  }
 
   .reference-shortcut-row {
     order: 3;
@@ -3300,8 +3347,13 @@ input::placeholder {
     box-shadow: 0 3px 12px rgba(31, 55, 66, 0.06);
   }
 
-  .reference-shortcut-icon { width: 2.35rem; height: 2.35rem; }
-  .reference-shortcut { font-size: 0.56rem; }
+  .reference-shortcut-icon {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+  .reference-shortcut {
+    font-size: 0.56rem;
+  }
 
   .promo-banner {
     min-height: 5.7rem;
@@ -3314,8 +3366,17 @@ input::placeholder {
     box-shadow: 0 4px 14px rgba(31, 55, 66, 0.08);
   }
 
-  .promo-banner::before, .promo-banner::after { display: none; }
-  .promo-pizza { width: 4.2rem; height: 4.2rem; font-size: 2.15rem; background: #fff1df; box-shadow: none; }
+  .promo-banner::before,
+  .promo-banner::after {
+    display: none;
+  }
+  .promo-pizza {
+    width: 4.2rem;
+    height: 4.2rem;
+    font-size: 2.15rem;
+    background: #fff1df;
+    box-shadow: none;
+  }
 
   #tours {
     margin-top: 1.15rem;
@@ -3324,7 +3385,9 @@ input::placeholder {
     box-shadow: none;
   }
 
-  #tours > p { display: none; }
+  #tours > p {
+    display: none;
+  }
 
   #tours .experience-card {
     min-height: 0;
@@ -3334,13 +3397,29 @@ input::placeholder {
     box-shadow: 0 5px 16px rgba(31, 55, 66, 0.09);
   }
 
-  #tours .experience-card > img { height: 8.6rem; border-radius: 1.05rem 1.05rem 0 0; }
-  #tours .experience-card > div { padding: 0.75rem; }
-  #tours .experience-card h3 { font-size: 1rem; }
-  #tours .experience-card p { display: none; }
-  #tours .experience-card .card-cta { min-height: 2.35rem; margin-top: 0.65rem; border-radius: 999px; background: #16834d; color: #ffffff; }
+  #tours .experience-card > img {
+    height: 8.6rem;
+    border-radius: 1.05rem 1.05rem 0 0;
+  }
+  #tours .experience-card > div {
+    padding: 0.75rem;
+  }
+  #tours .experience-card h3 {
+    font-size: 1rem;
+  }
+  #tours .experience-card p {
+    display: none;
+  }
+  #tours .experience-card .card-cta {
+    min-height: 2.35rem;
+    margin-top: 0.65rem;
+    border-radius: 999px;
+    background: #16834d;
+    color: #ffffff;
+  }
 
-  #reviews, #blog {
+  #reviews,
+  #blog {
     border: 1px solid #e4ebe7;
     background: #ffffff;
     box-shadow: 0 5px 16px rgba(31, 55, 66, 0.07);

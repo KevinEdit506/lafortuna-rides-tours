@@ -2812,12 +2812,21 @@ function Index() {
             </div>
             <button
               type="button"
-              onClick={() => scrollToSection("tour-checkout")}
-              className="fixed inset-x-4 bottom-[6.5rem] z-50 flex items-center justify-center rounded-2xl bg-leaf px-4 py-3.5 text-sm font-bold text-leaf-foreground shadow-[0_5px_0_color-mix(in_oklch,var(--color-jungle)_35%,transparent),0_12px_24px_rgba(0,0,0,0.16)] sm:bottom-4 sm:hidden"
+              onClick={() => void confirmTourBooking(selectedTour, "card")}
+              className="tour-fixed-payment fixed inset-x-4 bottom-[6.5rem] z-50 flex items-center justify-between gap-3 rounded-[24px] bg-white px-4 py-3 text-foreground shadow-[0_5px_0_color-mix(in_oklch,var(--color-jungle)_18%,transparent),0_12px_24px_rgba(0,0,0,0.16)] ring-1 ring-border sm:bottom-4 sm:hidden"
             >
-              {language === "es"
-                ? `Reservar ahora - ${selectedTour.price}`
-                : `Book now - ${selectedTour.price}`}
+              <span className="text-left">
+                <span className="block text-[10px] font-semibold text-muted-foreground">
+                  {language === "es" ? "Total" : "Total"}
+                </span>
+                <span className="block text-xl font-bold leading-none">{selectedTour.price}</span>
+              </span>
+              <span className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-leaf px-3 text-xs font-bold text-leaf-foreground">
+                <Radio className="size-4" />
+                {language === "es"
+                  ? "Pagar con NFC - Acerca tu teléfono"
+                  : "Pay with NFC - Tap your phone"}
+              </span>
             </button>
           </section>
         </main>
@@ -3058,12 +3067,12 @@ function Index() {
 
       {profileOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-end justify-center bg-black/55 p-3 backdrop-blur-sm sm:items-center"
+          className="profile-overlay fixed inset-0 z-40 flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-3"
           role="presentation"
           onClick={() => setProfileOpen(false)}
         >
           <section
-            className="w-full max-w-md rounded-[28px] bg-surface p-5 text-foreground shadow-2xl ring-1 ring-border"
+            className="profile-screen w-full max-w-md rounded-t-[30px] bg-surface p-5 text-foreground shadow-2xl ring-1 ring-border sm:rounded-[28px]"
             role="dialog"
             aria-modal="true"
             aria-labelledby="profile-title"
@@ -3085,6 +3094,76 @@ function Index() {
                 className="grid size-9 place-items-center rounded-full bg-background text-muted-foreground ring-1 ring-border"
               >
                 <X className="size-4" />
+              </button>
+            </div>
+            <div className="profile-summary mt-5 rounded-[24px] bg-background p-4 ring-1 ring-border">
+              <div className="flex items-center gap-3">
+                <div className="grid size-14 shrink-0 place-items-center rounded-full bg-leaf text-xl font-black text-leaf-foreground">
+                  {user?.email?.slice(0, 2).toUpperCase() ?? "TV"}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-lg font-bold">
+                    {user?.displayName || user?.email || (language === "es" ? "Invitado" : "Guest")}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {language === "es" ? "Explora, reserva y viaja" : "Explore, book and travel"}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 grid grid-cols-3 divide-x divide-border text-center">
+                <div>
+                  <strong className="block text-lg">0</strong>
+                  <span className="text-[10px] text-muted-foreground">
+                    {language === "es" ? "Viajes" : "Trips"}
+                  </span>
+                </div>
+                <div>
+                  <strong className="block text-lg">5.0</strong>
+                  <span className="text-[10px] text-muted-foreground">
+                    {language === "es" ? "Rating" : "Rating"}
+                  </span>
+                </div>
+                <div>
+                  <strong className="block text-lg">0</strong>
+                  <span className="text-[10px] text-muted-foreground">
+                    {language === "es" ? "Favoritos" : "Favorites"}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="profile-links mt-4 space-y-2">
+              <p className="px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                {language === "es" ? "Mi cuenta" : "My account"}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setProfileOpen(false);
+                  openFeatureDetail("booking");
+                }}
+                className="profile-link-row"
+              >
+                <CalendarDays className="size-5" />{" "}
+                <span>{language === "es" ? "Mis reservas" : "My bookings"}</span>
+                <ArrowRight className="ml-auto size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("tour-checkout")}
+                className="profile-link-row"
+              >
+                <Radio className="size-5" />{" "}
+                <span>{language === "es" ? "Pagos NFC" : "NFC payments"}</span>
+                <ArrowRight className="ml-auto size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage(language === "es" ? "en" : "es")}
+                className="profile-link-row"
+              >
+                <Compass className="size-5" />{" "}
+                <span>{language === "es" ? "Idioma" : "Language"}</span>
+                <strong className="ml-auto text-xs">{language.toUpperCase()}</strong>
               </button>
             </div>
             {!isFirebaseAuthConfigured() ? (
