@@ -366,7 +366,7 @@ function Index() {
   ];
   const [language, setLanguage] = useState<"es" | "en">("es");
   const [mode, setMode] = useState<"transfers" | "tours">("transfers");
-  const [activeNav, setActiveNav] = useState<"home" | "routes" | "chat" | "profile">("home");
+  const [activeNav, setActiveNav] = useState<"home" | "routes" | "profile">("home");
   const [bookingPageOpen, setBookingPageOpen] = useState(
     () => typeof window !== "undefined" && window.location.hash === "#booking",
   );
@@ -1293,6 +1293,21 @@ function Index() {
     else setBookingPageOpen(false);
   };
 
+  const goHome = () => {
+    setActiveNav("home");
+    setSelectedTour(null);
+    setSelectedArticle(null);
+    setSelectedFeature(null);
+    setBookingPageOpen(false);
+    setProfileOpen(false);
+    setTourPickerOpen(false);
+    setDestinationSearchOpen(false);
+    setTourConfirmation(null);
+    setFeatureTransition("enter");
+    window.history.replaceState({}, "", window.location.pathname + window.location.search);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const openFeatureDetail = (feature: FeatureKey) => {
     window.history.pushState({ feature }, "", `#feature/${feature}`);
     setFeatureTransition("enter");
@@ -1801,6 +1816,14 @@ function Index() {
                             {language === "es" ? "Reserva tu traslado" : "Book your transfer"}
                           </p>
                         </div>
+                        <button
+                          type="button"
+                          onClick={goHome}
+                          aria-label={language === "es" ? "Ir a Inicio" : "Go to Home"}
+                          className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-background text-muted-foreground ring-1 ring-border transition-transform active:scale-95"
+                        >
+                          <Home className="size-4" />
+                        </button>
                       </div>
                     )}
                     <h2 className="mx-auto mb-3 max-w-[13rem] rounded-full bg-jungle px-5 py-2.5 text-center font-display text-lg text-primary-foreground shadow-[0_4px_0_color-mix(in_oklch,var(--color-jungle)_35%,transparent)]">
@@ -2410,6 +2433,14 @@ function Index() {
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">{selectedArticle.readTime}</p>
               </div>
+              <button
+                type="button"
+                onClick={goHome}
+                aria-label={language === "es" ? "Ir a Inicio" : "Go to Home"}
+                className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-background text-muted-foreground ring-1 ring-border transition-transform active:scale-95"
+              >
+                <Home className="size-4" />
+              </button>
             </div>
             <img
               src={selectedArticle.image}
@@ -2483,22 +2514,32 @@ function Index() {
               >
                 <ArrowLeft className="size-4" />
               </button>
-              <button
-                type="button"
-                aria-label={language === "es" ? "Guardar tour" : "Save tour"}
-                onClick={() =>
-                  setFavoriteTours((current) =>
-                    current.includes(selectedTour.title)
-                      ? current.filter((title) => title !== selectedTour.title)
-                      : [...current, selectedTour.title],
-                  )
-                }
-                className="grid size-10 place-items-center rounded-full bg-white text-foreground shadow-md ring-1 ring-border"
-              >
-                <Heart
-                  className={`size-5 ${favoriteTours.includes(selectedTour.title) ? "fill-leaf text-leaf" : ""}`}
-                />
-              </button>
+              <div className="ml-auto flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={goHome}
+                  aria-label={language === "es" ? "Ir a Inicio" : "Go to Home"}
+                  className="grid size-10 place-items-center rounded-full bg-white text-foreground shadow-md ring-1 ring-border"
+                >
+                  <Home className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={language === "es" ? "Guardar tour" : "Save tour"}
+                  onClick={() =>
+                    setFavoriteTours((current) =>
+                      current.includes(selectedTour.title)
+                        ? current.filter((title) => title !== selectedTour.title)
+                        : [...current, selectedTour.title],
+                    )
+                  }
+                  className="grid size-10 place-items-center rounded-full bg-white text-foreground shadow-md ring-1 ring-border"
+                >
+                  <Heart
+                    className={`size-5 ${favoriteTours.includes(selectedTour.title) ? "fill-leaf text-leaf" : ""}`}
+                  />
+                </button>
+              </div>
             </div>
             <div className="tour-detail-hero mt-3">
               <img src={selectedTour.image} alt={selectedTour.title} />
@@ -3382,6 +3423,14 @@ function Index() {
                 </p>
                 <h1 className="font-display text-2xl font-bold">{featureContent.title}</h1>
               </div>
+              <button
+                type="button"
+                onClick={goHome}
+                aria-label={language === "es" ? "Ir a Inicio" : "Go to Home"}
+                className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-background text-muted-foreground ring-1 ring-border transition-transform active:scale-95"
+              >
+                <Home className="size-4" />
+              </button>
             </header>
 
             <div className="mt-8 grid place-items-center rounded-[26px] bg-gradient-to-br from-leaf/20 via-background to-primary/10 py-12 ring-1 ring-border">
@@ -3667,8 +3716,7 @@ function Index() {
               label: t.home,
               icon: Home,
               action: () => {
-                setActiveNav("home");
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                goHome();
               },
             },
             {
