@@ -3118,7 +3118,7 @@ function Index() {
                   </span>
                 </div>
                 <div>
-                  <strong className="block text-lg">5.0</strong>
+                  <strong className="block text-lg">—</strong>
                   <span className="text-[10px] text-muted-foreground">
                     {language === "es" ? "Rating" : "Rating"}
                   </span>
@@ -3149,7 +3149,11 @@ function Index() {
               </button>
               <button
                 type="button"
-                onClick={() => scrollToSection("tour-checkout")}
+                onClick={() => {
+                  setProfileOpen(false);
+                  if (selectedTour) scrollToSection("tour-checkout");
+                  else openFeatureDetail("booking");
+                }}
                 className="profile-link-row"
               >
                 <Radio className="size-5" />{" "}
