@@ -3598,15 +3598,6 @@ function Index() {
               },
             },
             {
-              id: "chat" as const,
-              label: t.chat,
-              icon: MessageCircle,
-              action: () => {
-                setActiveNav("chat");
-                openHelpWhatsApp();
-              },
-            },
-            {
               id: "profile" as const,
               label: t.profile,
               icon: UserRound,
